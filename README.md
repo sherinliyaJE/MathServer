@@ -96,7 +96,7 @@ urlpatterns = [path('',views.churn_rate, name='churn_rate'),]
 
 
 ## OUTPUT - SERVER SIDE:
-![alt text](<Screenshot (38).png>)
+![alt text](<Screenshot (39).png>)
 
 ## OUTPUT - WEBPAGE:
 
