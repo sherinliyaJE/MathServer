@@ -1,6 +1,6 @@
 # Ex.03 Design a Website for Server Side Processing
 ## Date:
-
+30/111/2026
 ## AIM:
 To create a web page to calculate Churn Rate using server-side scripts.
 
@@ -10,6 +10,7 @@ Churn Rate = (CustLost / InitCust) * 100
 <br> CustLost --> Customers Lost Count
 
 ## DESIGN STEPS:
+
 
 ### Step 1:
 Clone the repository from GitHub.
@@ -42,10 +43,59 @@ Render the result to the HTML template.
 Publish the website in Localhost.
 
 ## PROGRAM:
+math.html
+```<html>
+    <head>
+        <title>Churn Rate Calculation</title>
+    </head>
+    <body>
+        <h3 align="center" CHURN RATE CALCULATION></h3>
+        <h5 align="center"> Sherin liya J.E [26019443]</h5>
+        <form method="POST">
+            {%csrf_token%}
+            <label>initial customer:<label>
+            <input type="number" value="{{initialCust}}" name="initial_customer"><br><br>
+            <label>present customer:</label>
+            <input type="number" value="{{PresentCust}}" name="present_customer"><br><br>
+            <input type="submit" value="Calculate"><br><br>
+            <label>chur rate:</label>
+            <input type="number" value="{{churn}}"><br><br>
+        </form>
+    </body>
+</html>
+```
+views.py
+```
+from django.shortcuts import render
+def churn_rate(request):
+    initialCust = float(request.POST.get('initial_customer', '0'))
+    PresentCust = float(request.POST.get('present_customer', '0'))
+    churn = (initialCust/PresentCust)*100 if request.method == 'POST' else 0
+    print("initial customer =",initialCust)
+    print("fnal customer =",PresentCust)
+    print("Churn rate =",churn)
+    return render(request, 'myarea/math.html',{'initialCust': initialCust, 'PresentCust': PresentCust, 'churn': churn})
+from django.shortcuts import render
+def churn_rate(request):
+    initialCust = float(request.POST.get('initial_customer', '0'))
+    PresentCust = float(request.POST.get('present_customer', '0'))
+    churn = (initialCust/PresentCust)*100 if request.method == 'POST' else 0
+    print("initial customer =",initialCust)
+    print("fnal customer =",PresentCust)
+    print("Churn rate =",churn)
+    return render(request, 'myarea/math.html',{'initialCust': initialCust, 'PresentCust': PresentCust, 'churn': churn})
+```
+urls.py
+```
+from django.contrib import admin
+from django.urls import path
+from myarea import views
 
+urlpatterns = [path('',views.churn_rate, name='churn_rate'),]
+```
 
 ## OUTPUT - SERVER SIDE:
-
+![alt text](<Screenshot (38).png>)
 
 ## OUTPUT - WEBPAGE:
 
