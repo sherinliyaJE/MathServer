@@ -43,8 +43,9 @@ Render the result to the HTML template.
 Publish the website in Localhost.
 
 ## PROGRAM:
+
 math.html
-```<html>
+<html>
     <head>
         <title>Churn Rate Calculation</title>
     </head>
@@ -63,9 +64,9 @@ math.html
         </form>
     </body>
 </html>
-```
+
 views.py
-```
+
 from django.shortcuts import render
 def churn_rate(request):
     initialCust = float(request.POST.get('initial_customer', '0'))
@@ -84,15 +85,15 @@ def churn_rate(request):
     print("fnal customer =",PresentCust)
     print("Churn rate =",churn)
     return render(request, 'myarea/math.html',{'initialCust': initialCust, 'PresentCust': PresentCust, 'churn': churn})
-```
+
 urls.py
-```
+
 from django.contrib import admin
 from django.urls import path
 from myarea import views
 
 urlpatterns = [path('',views.churn_rate, name='churn_rate'),]
-```
+
 
 ## OUTPUT - SERVER SIDE:
 ![alt text](<Screenshot (38).png>)
