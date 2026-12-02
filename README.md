@@ -44,6 +44,7 @@ Publish the website in Localhost.
 
 ## PROGRAM:
 math.html
+```
 <html>
     <head>
         <title>Churn Rate Calculation</title>
@@ -63,7 +64,7 @@ math.html
         </form>
     </body>
 </html>
-
+```
 urls.py
 ```
 from django.contrib import admin
