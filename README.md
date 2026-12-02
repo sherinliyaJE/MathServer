@@ -65,13 +65,15 @@ math.html
 </html>
 
 urls.py
+```
 from django.contrib import admin
 from django.urls import path
 from mathapp import views
 
 urlpatterns = [path('',views.churn_rate, name='churn_rate'),]
-
+```
 views.py
+```
 from django.shortcuts import render
 def churn_rate(request):
     initialCust = float(request.POST.get('initial_customer', '0'))
@@ -81,7 +83,7 @@ def churn_rate(request):
     print("fnal customer =",PresentCust)
     print("Churn rate =",churn)
     return render(request, 'mathapp/math.html',{'initialCust': initialCust, 'PresentCust': PresentCust, 'churn': churn})
-
+```
 
 ## OUTPUT - SERVER SIDE:
 ![alt text](<Screenshot (43).png>)
