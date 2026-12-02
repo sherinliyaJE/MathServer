@@ -6,4 +6,4 @@ def churn_rate(request):
     print("initial customer =",initialCust)
     print("fnal customer =",PresentCust)
     print("Churn rate =",churn)
-    return render(request, 'myarea/math.html',{'initialCust': initialCust, 'PresentCust': PresentCust, 'churn': churn})
+    return render(request, 'mathapp/math.html',{'initialCust': initialCust, 'PresentCust': PresentCust, 'churn': churn})

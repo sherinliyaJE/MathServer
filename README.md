@@ -1,6 +1,6 @@
 # Ex.03 Design a Website for Server Side Processing
 ## Date:
-30/111/2026
+30/11/2026
 ## AIM:
 To create a web page to calculate Churn Rate using server-side scripts.
 
@@ -43,7 +43,6 @@ Render the result to the HTML template.
 Publish the website in Localhost.
 
 ## PROGRAM:
-
 math.html
 <html>
     <head>
@@ -65,41 +64,30 @@ math.html
     </body>
 </html>
 
-views.py
-
-from django.shortcuts import render
-def churn_rate(request):
-    initialCust = float(request.POST.get('initial_customer', '0'))
-    PresentCust = float(request.POST.get('present_customer', '0'))
-    churn = (initialCust/PresentCust)*100 if request.method == 'POST' else 0
-    print("initial customer =",initialCust)
-    print("fnal customer =",PresentCust)
-    print("Churn rate =",churn)
-    return render(request, 'myarea/math.html',{'initialCust': initialCust, 'PresentCust': PresentCust, 'churn': churn})
-from django.shortcuts import render
-def churn_rate(request):
-    initialCust = float(request.POST.get('initial_customer', '0'))
-    PresentCust = float(request.POST.get('present_customer', '0'))
-    churn = (initialCust/PresentCust)*100 if request.method == 'POST' else 0
-    print("initial customer =",initialCust)
-    print("fnal customer =",PresentCust)
-    print("Churn rate =",churn)
-    return render(request, 'myarea/math.html',{'initialCust': initialCust, 'PresentCust': PresentCust, 'churn': churn})
-
 urls.py
-
 from django.contrib import admin
 from django.urls import path
-from myarea import views
+from mathapp import views
 
 urlpatterns = [path('',views.churn_rate, name='churn_rate'),]
 
+views.py
+from django.shortcuts import render
+def churn_rate(request):
+    initialCust = float(request.POST.get('initial_customer', '0'))
+    PresentCust = float(request.POST.get('present_customer', '0'))
+    churn = (initialCust/PresentCust)*100 if request.method == 'POST' else 0
+    print("initial customer =",initialCust)
+    print("fnal customer =",PresentCust)
+    print("Churn rate =",churn)
+    return render(request, 'mathapp/math.html',{'initialCust': initialCust, 'PresentCust': PresentCust, 'churn': churn})
+
 
 ## OUTPUT - SERVER SIDE:
-![alt text](<Screenshot (39).png>)
+![alt text](<Screenshot (43).png>)
 
 ## OUTPUT - WEBPAGE:
-
+![alt text](<Screenshot (41).png>)
 
 ## RESULT:
 The the web page to calculate Churn Rate using server-side scripts is created successfully.
